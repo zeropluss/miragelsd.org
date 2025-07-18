@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { motion } from 'framer-motion'
@@ -10,11 +10,31 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Download, Zap, Shield, BookOpen, Code2, Users, ChevronRight, Twitter, Github, MessageSquare, Moon, Sun } from 'lucide-react'
 
+// Tweet data with video information
+const tweetVideos = [
+  {
+    id: '1945947692871692667',
+    user: 'DecartAI',
+    videoUrl: 'https://video.twimg.com/tweet_video/GhGQYqQW4AAR-9a.mp4', // Replace with actual video URL from tweet
+    text: 'Introducing MirageLSD: The First Live-Stream Diffusion (LSD) AI Model'
+  },
+  {
+    id: '1946100424605327575',
+    user: 'mark_k',
+    videoUrl: 'https://video.twimg.com/tweet_video/GhIRZqQW4AAR-9b.mp4', // Replace with actual video URL from tweet
+    text: 'This new AI "MirageLSD" transforms live video in real-time'
+  },
+  {
+    id: '1945991748448100680',
+    user: 'IgorPogany',
+    videoUrl: 'https://video.twimg.com/tweet_video/GhGzYqQW4AAR-9c.mp4', // Replace with actual video URL from tweet
+    text: 'I love when I test a new AI technology'
+  }
+]
+
 export default function HomePage() {
   const [isDark, setIsDark] = useState(false)
-  const [email, setEmail] = useState('')
-  const [isSubscribing, setIsSubscribing] = useState(false)
-  const [subscribeMessage, setSubscribeMessage] = useState('')
+  const [currentVideo, setCurrentVideo] = useState('')
 
   const toggleTheme = () => {
     if (isDark) {
@@ -27,32 +47,11 @@ export default function HomePage() {
     setIsDark(!isDark)
   }
 
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubscribing(true)
-    setSubscribeMessage('')
-
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      })
-
-      const data = await response.json()
-      
-      if (response.ok) {
-        setSubscribeMessage('Successfully subscribed! Check your email.')
-        setEmail('')
-      } else {
-        setSubscribeMessage(data.error || 'Something went wrong. Please try again.')
-      }
-    } catch (error) {
-      setSubscribeMessage('Network error. Please try again.')
-    } finally {
-      setIsSubscribing(false)
-    }
-  }
+  // Randomly select a video on component mount
+  useEffect(() => {
+    const randomIndex = Math.floor(Math.random() * tweetVideos.length)
+    setCurrentVideo(tweetVideos[randomIndex].videoUrl)
+  }, [])
 
   return (
     <>
@@ -70,7 +69,10 @@ export default function HomePage() {
 
         {/* Hero Section */}
         <section className="relative overflow-hidden">
-          <div className="container mx-auto px-4 py-24">
+          {/* Background gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent"></div>
+          
+          <div className="container mx-auto px-4 py-24 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -94,8 +96,8 @@ export default function HomePage() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="text-lg" asChild>
-                  <Link href="#subscribe">
-                    Subscribe for Updates
+                  <Link href="/community/discord">
+                    Join Community
                   </Link>
                 </Button>
               </div>
@@ -263,18 +265,24 @@ export default function HomePage() {
               <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
                 What People Are Saying
               </h2>
-              <div className="max-w-4xl mx-auto space-y-8">
-                <blockquote className="twitter-tweet" data-media-max-width="560">
-                  <p lang="en" dir="ltr">Introducing MirageLSD: The First Live-Stream Diffusion (LSD) AI Model<br/><br/>Input any video stream, from a camera or video chat to a computer screen or game, and transform it into any world you desire, in real-time (&lt;40ms latency).<br/><br/>Here&apos;s how it works (w/ demo you can use!): <a href="https://t.co/1o5GgSpBZ6">pic.twitter.com/1o5GgSpBZ6</a></p>&mdash; Decart (@DecartAI) <a href="https://twitter.com/DecartAI/status/1945947692871692667?ref_src=twsrc%5Etfw">July 17, 2025</a>
-                </blockquote>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                <div className="flex justify-center">
+                  <blockquote className="twitter-tweet" data-theme="dark">
+                    <p lang="en" dir="ltr">Introducing MirageLSD: The First Live-Stream Diffusion (LSD) AI Model<br/><br/>Input any video stream, from a camera or video chat to a computer screen or game, and transform it into any world you desire, in real-time (&lt;40ms latency).<br/><br/>Here&apos;s how it works (w/ demo you can use!): <a href="https://t.co/1o5GgSpBZ6">pic.twitter.com/1o5GgSpBZ6</a></p>&mdash; Decart (@DecartAI) <a href="https://twitter.com/DecartAI/status/1945947692871692667?ref_src=twsrc%5Etfw">July 17, 2025</a>
+                  </blockquote>
+                </div>
                 
-                <blockquote className="twitter-tweet" data-media-max-width="560">
-                  <p lang="en" dir="ltr">This new AI &quot;MirageLSD&quot; transforms live video in real-time.<br/><br/>Like video filters on steroids!<br/><br/>What a time to be alive!<br/> <a href="https://t.co/F5wnvM84XH">pic.twitter.com/F5wnvM84XH</a></p>&mdash; Mark Kretschmann (@mark_k) <a href="https://twitter.com/mark_k/status/1946100424605327575?ref_src=twsrc%5Etfw">July 18, 2025</a>
-                </blockquote>
+                <div className="flex justify-center">
+                  <blockquote className="twitter-tweet" data-theme="dark">
+                    <p lang="en" dir="ltr">This new AI &quot;MirageLSD&quot; transforms live video in real-time.<br/><br/>Like video filters on steroids!<br/><br/>What a time to be alive!<br/> <a href="https://t.co/F5wnvM84XH">pic.twitter.com/F5wnvM84XH</a></p>&mdash; Mark Kretschmann (@mark_k) <a href="https://twitter.com/mark_k/status/1946100424605327575?ref_src=twsrc%5Etfw">July 18, 2025</a>
+                  </blockquote>
+                </div>
 
-                <blockquote className="twitter-tweet" data-media-max-width="560">
-                  <p lang="en" dir="ltr">I love when I test a new AI technology that gives me that "okay, this is magic" feeling.<br/><br/>I haven&apos;t had that feeling in a while, but Decart AI just launched MirageLSD and I&apos;m pretty blown away. MirageLSD is a brand new AI model that transforms live video with zero latency.<br/><br/>It&apos;s… <a href="https://t.co/1i2N0zugsk">pic.twitter.com/1i2N0zugsk</a></p>&mdash; Igor Pogany (@IgorPogany) <a href="https://twitter.com/IgorPogany/status/1945991748448100680?ref_src=twsrc%5Etfw">July 17, 2025</a>
-                </blockquote>
+                <div className="flex justify-center">
+                  <blockquote className="twitter-tweet" data-theme="dark">
+                    <p lang="en" dir="ltr">I love when I test a new AI technology that gives me that "okay, this is magic" feeling.<br/><br/>I haven&apos;t had that feeling in a while, but Decart AI just launched MirageLSD and I&apos;m pretty blown away. MirageLSD is a brand new AI model that transforms live video with zero latency.<br/><br/>It&apos;s… <a href="https://t.co/1i2N0zugsk">pic.twitter.com/1i2N0zugsk</a></p>&mdash; Igor Pogany (@IgorPogany) <a href="https://twitter.com/IgorPogany/status/1945991748448100680?ref_src=twsrc%5Etfw">July 17, 2025</a>
+                  </blockquote>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -437,47 +445,6 @@ export default function HomePage() {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Email Subscription Section */}
-        <section id="subscribe" className="py-20 px-4 bg-primary/5">
-          <div className="container mx-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="max-w-2xl mx-auto text-center"
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Stay Updated with Mirage LSD
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                Get the latest updates, release notes, and research insights delivered to your inbox.
-              </p>
-              
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="flex-1 px-4 py-2 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary"
-                  disabled={isSubscribing}
-                />
-                <Button type="submit" disabled={isSubscribing}>
-                  {isSubscribing ? 'Subscribing...' : 'Subscribe'}
-                </Button>
-              </form>
-              
-              {subscribeMessage && (
-                <p className={`mt-4 text-sm ${subscribeMessage.includes('Success') ? 'text-primary' : 'text-destructive'}`}>
-                  {subscribeMessage}
-                </p>
-              )}
             </motion.div>
           </div>
         </section>
