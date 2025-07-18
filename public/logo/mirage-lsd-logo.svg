@@ -1,0 +1,22 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="white"/>
+  
+  <!-- Triangle with gradient -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Triangle shape -->
+  <path d="M256 80 L356 280 L156 280 Z" stroke="url(#logoGradient)" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <!-- Wave lines -->
+  <path d="M156 310 Q206 320 256 310 T356 310" stroke="url(#logoGradient)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M156 340 Q206 350 256 340 T356 340" stroke="url(#logoGradient)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M156 370 Q206 380 256 370 T356 370" stroke="url(#logoGradient)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  
+  <!-- Text -->
+  <text x="256" y="440" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#logoGradient)" text-anchor="middle">MIRAGE LSD</text>
+</svg>
