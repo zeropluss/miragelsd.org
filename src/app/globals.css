@@ -57,3 +57,26 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Twitter embed styles */
+.twitter-tweet {
+  margin: 0 auto !important;
+}
+
+.twitter-tweet-rendered {
+  margin: 0 auto !important;
+  max-width: 550px !important;
+}
+
+/* Ensure Twitter videos display properly */
+.twitter-tweet iframe {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Grid layout for testimonials */
+@media (min-width: 768px) {
+  .testimonials-grid .twitter-tweet-rendered {
+    max-width: 400px !important;
+  }
+}

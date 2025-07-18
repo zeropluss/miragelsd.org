@@ -34,9 +34,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# database
-prisma/dev.db
-prisma/dev.db-journal
+# database files (if any)
 *.db
 *.db-journal
 

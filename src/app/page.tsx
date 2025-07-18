@@ -88,19 +88,6 @@ export default function HomePage() {
               <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
                 Transform infinite video streams in real-time. Zero latency, infinite generation, no quality degradation.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="text-lg" asChild>
-                  <Link href="/download">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download Now
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" className="text-lg" asChild>
-                  <Link href="/community/discord">
-                    Join Community
-                  </Link>
-                </Button>
-              </div>
             </motion.div>
           </div>
         </section>
@@ -265,7 +252,7 @@ export default function HomePage() {
               <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
                 What People Are Saying
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto testimonials-grid">
                 <div className="flex justify-center">
                   <blockquote className="twitter-tweet" data-theme="dark">
                     <p lang="en" dir="ltr">Introducing MirageLSD: The First Live-Stream Diffusion (LSD) AI Model<br/><br/>Input any video stream, from a camera or video chat to a computer screen or game, and transform it into any world you desire, in real-time (&lt;40ms latency).<br/><br/>Here&apos;s how it works (w/ demo you can use!): <a href="https://t.co/1o5GgSpBZ6">pic.twitter.com/1o5GgSpBZ6</a></p>&mdash; Decart (@DecartAI) <a href="https://twitter.com/DecartAI/status/1945947692871692667?ref_src=twsrc%5Etfw">July 17, 2025</a>

@@ -1,40 +1,11 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
 
 const GITHUB_API_URL = 'https://api.github.com/repos/decart-ai/mirage-lsd/releases'
 const CACHE_DURATION = 600 // 10 minutes
 
 export async function GET(request: Request) {
   try {
-    // Check if we have cached releases
-    const cachedReleases = await prisma.releaseCache.findMany({
-      orderBy: { releaseDate: 'desc' },
-      take: 10
-    })
-
-    // If cache is fresh (less than 10 minutes old), return it
-    if (cachedReleases.length > 0) {
-      const latestCache = cachedReleases[0]
-      const cacheAge = Date.now() - latestCache.updatedAt.getTime()
-      
-      if (cacheAge < CACHE_DURATION * 1000) {
-        return NextResponse.json({
-          releases: cachedReleases.map(release => ({
-            version: release.version,
-            downloadUrl: release.downloadUrl,
-            changelog: release.changelog,
-            sha256: release.sha256,
-            platform: release.platform,
-            size: release.size,
-            releaseDate: release.releaseDate
-          })),
-          cached: true
-        })
-      }
-    }
-
-    // Fetch fresh data from GitHub (or mock data for now)
-    // In production, replace with actual GitHub API call
+    // Return mock data - no database needed
     const mockReleases = [
       {
         version: '1.0.2',
@@ -64,12 +35,6 @@ export async function GET(request: Request) {
         releaseDate: new Date('2025-01-15')
       }
     ]
-
-    // Update cache
-    await prisma.releaseCache.deleteMany({}) // Clear old cache
-    await prisma.releaseCache.createMany({
-      data: mockReleases
-    })
 
     return NextResponse.json({
       releases: mockReleases,
