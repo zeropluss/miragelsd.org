@@ -452,29 +452,29 @@ export default function HomePage() {
                   <a href="https://github.com/decart" className="text-muted-foreground hover:text-primary">
                     <Github className="h-5 w-5" />
                   </a>
-                  <a href="/community/discord" className="text-muted-foreground hover:text-primary">
+                  <span className="text-muted-foreground">
                     <MessageSquare className="h-5 w-5" />
-                  </a>
+                  </span>
                 </div>
               </div>
               
               <div>
                 <h4 className="font-semibold mb-4">Downloads</h4>
                 <ul className="space-y-2 text-sm">
-                  <li><Link href="/download/windows" className="text-muted-foreground hover:text-primary">Windows</Link></li>
-                  <li><Link href="/download/mac" className="text-muted-foreground hover:text-primary">macOS</Link></li>
-                  <li><Link href="/download/linux" className="text-muted-foreground hover:text-primary">Linux</Link></li>
-                  <li><Link href="/download/changelog" className="text-muted-foreground hover:text-primary">Changelog</Link></li>
+                  <li><span className="text-muted-foreground">Windows - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">macOS - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">Linux - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">Changelog - Coming Soon</span></li>
                 </ul>
               </div>
               
               <div>
                 <h4 className="font-semibold mb-4">Resources</h4>
                 <ul className="space-y-2 text-sm">
-                  <li><Link href="/guides/beginners" className="text-muted-foreground hover:text-primary">Beginner Guide</Link></li>
-                  <li><Link href="/resources/whitepapers" className="text-muted-foreground hover:text-primary">Whitepapers</Link></li>
-                  <li><Link href="/blog" className="text-muted-foreground hover:text-primary">Blog</Link></li>
-                  <li><Link href="/api/docs" className="text-muted-foreground hover:text-primary">API Docs</Link></li>
+                  <li><span className="text-muted-foreground">Beginner Guide - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">Whitepapers - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">Blog - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">API Docs - Coming Soon</span></li>
                 </ul>
               </div>
               
@@ -482,8 +482,8 @@ export default function HomePage() {
                 <h4 className="font-semibold mb-4">Company</h4>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://decart.ai" className="text-muted-foreground hover:text-primary">About Decart</a></li>
-                  <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms of Use</Link></li>
+                  <li><span className="text-muted-foreground">Privacy Policy - Coming Soon</span></li>
+                  <li><span className="text-muted-foreground">Terms of Use - Coming Soon</span></li>
                   <li><a href="mailto:info@decart.ai" className="text-muted-foreground hover:text-primary">Contact</a></li>
                 </ul>
               </div>

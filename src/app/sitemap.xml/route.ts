@@ -3,29 +3,7 @@ import { NextResponse } from 'next/server'
 const baseUrl = 'https://miragelsd.org'
 
 const staticPages = [
-  '',
-  '/download',
-  '/download/windows',
-  '/download/linux',
-  '/download/mac',
-  '/download/changelog',
-  '/guides',
-  '/guides/beginners',
-  '/guides/advanced-techniques',
-  '/guides/research-review',
-  '/guides/faq',
-  '/resources',
-  '/resources/whitepapers',
-  '/resources/datasets',
-  '/resources/press-kit',
-  '/blog',
-  '/blog/news',
-  '/blog/insights',
-  '/community',
-  '/community/discord',
-  '/community/twitter-feed',
-  '/community/submission-rules',
-  '/api/docs'
+  ''
 ]
 
 function generateSitemap(pages: string[]) {
