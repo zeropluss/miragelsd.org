@@ -58,14 +58,37 @@ export default function HomePage() {
       <Script src="https://platform.twitter.com/widgets.js" strategy="lazyOnload" />
       
       <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20">
-        {/* Theme Toggle */}
-        <button
-          onClick={toggleTheme}
-          className="fixed top-4 right-4 z-50 p-2 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
-          aria-label="Toggle theme"
-        >
-          {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-        </button>
+        {/* Navigation */}
+        <nav className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <div className="container mx-auto px-4">
+            <div className="flex h-16 items-center justify-between">
+              <Link href="/" className="flex items-center space-x-2">
+                <span className="font-bold text-xl">Mirage LSD</span>
+              </Link>
+              <div className="flex items-center space-x-6">
+                <Link href="/" className="text-sm font-medium text-primary">
+                  Home
+                </Link>
+                <Link href="/about" className="text-sm font-medium hover:text-primary transition-colors">
+                  About
+                </Link>
+                <Link href="/blog" className="text-sm font-medium hover:text-primary transition-colors">
+                  Blog
+                </Link>
+                <Link href="/contact" className="text-sm font-medium hover:text-primary transition-colors">
+                  Contact
+                </Link>
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+                  aria-label="Toggle theme"
+                >
+                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
 
         {/* Hero Section */}
         <section className="relative overflow-hidden">
@@ -471,9 +494,9 @@ export default function HomePage() {
               <div>
                 <h4 className="font-semibold mb-4">Resources</h4>
                 <ul className="space-y-2 text-sm">
-                  <li><span className="text-muted-foreground">Beginner Guide - Coming Soon</span></li>
-                  <li><span className="text-muted-foreground">Whitepapers - Coming Soon</span></li>
-                  <li><span className="text-muted-foreground">Blog - Coming Soon</span></li>
+                  <li><Link href="/blog/getting-started-guide" className="text-muted-foreground hover:text-primary">Getting Started Guide</Link></li>
+                  <li><Link href="/blog/diffusion-forcing-explained" className="text-muted-foreground hover:text-primary">Research Papers</Link></li>
+                  <li><Link href="/blog" className="text-muted-foreground hover:text-primary">Blog</Link></li>
                   <li><span className="text-muted-foreground">API Docs - Coming Soon</span></li>
                 </ul>
               </div>
@@ -481,10 +504,10 @@ export default function HomePage() {
               <div>
                 <h4 className="font-semibold mb-4">Company</h4>
                 <ul className="space-y-2 text-sm">
-                  <li><a href="https://decart.ai" className="text-muted-foreground hover:text-primary">About Decart</a></li>
-                  <li><span className="text-muted-foreground">Privacy Policy - Coming Soon</span></li>
-                  <li><span className="text-muted-foreground">Terms of Use - Coming Soon</span></li>
-                  <li><a href="mailto:info@decart.ai" className="text-muted-foreground hover:text-primary">Contact</a></li>
+                  <li><Link href="/about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+                  <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+                  <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
+                  <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
                 </ul>
               </div>
             </div>

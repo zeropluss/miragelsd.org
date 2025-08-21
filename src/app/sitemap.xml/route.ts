@@ -3,7 +3,15 @@ import { NextResponse } from 'next/server'
 const baseUrl = 'https://miragelsd.org'
 
 const staticPages = [
-  ''
+  '',
+  '/about',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/blog',
+  '/blog/real-time-ai-video-breakthrough',
+  '/blog/diffusion-forcing-explained',
+  '/blog/getting-started-guide'
 ]
 
 function generateSitemap(pages: string[]) {

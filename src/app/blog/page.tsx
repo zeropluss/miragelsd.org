@@ -1,0 +1,187 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { ArrowLeft, Calendar, Clock, ArrowRight, Zap, Brain, Code } from 'lucide-react'
+
+const blogPosts = [
+  {
+    id: 'real-time-ai-video-breakthrough',
+    title: 'The Real-Time AI Video Generation Breakthrough: How Mirage LSD Achieves Sub-40ms Latency',
+    excerpt: 'Discover the revolutionary technology behind Mirage LSD that enables real-time video transformation with unprecedented speed and quality.',
+    date: '2025-08-21',
+    readTime: '8 min read',
+    category: 'Technology',
+    icon: Zap,
+  },
+  {
+    id: 'diffusion-forcing-explained',
+    title: 'Diffusion Forcing: The Science Behind Infinite Video Generation Without Quality Loss',
+    excerpt: 'Deep dive into the groundbreaking Diffusion Forcing technique that powers Mirage LSD\'s ability to generate infinite video streams.',
+    date: '2025-08-20',
+    readTime: '12 min read',
+    category: 'Research',
+    icon: Brain,
+  },
+  {
+    id: 'getting-started-guide',
+    title: 'Getting Started with Mirage LSD: A Complete Developer Guide',
+    excerpt: 'Everything you need to know to start using Mirage LSD in your projects, from installation to advanced configuration.',
+    date: '2025-08-19',
+    readTime: '15 min read',
+    category: 'Tutorial',
+    icon: Code,
+  },
+]
+
+export default function BlogPage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4">
+          <div className="flex h-16 items-center justify-between">
+            <Link href="/" className="flex items-center space-x-2">
+              <span className="font-bold text-xl">Mirage LSD</span>
+            </Link>
+            <div className="flex items-center space-x-6">
+              <Link href="/" className="text-sm font-medium hover:text-primary transition-colors">
+                Home
+              </Link>
+              <Link href="/about" className="text-sm font-medium hover:text-primary transition-colors">
+                About
+              </Link>
+              <Link href="/blog" className="text-sm font-medium text-primary">
+                Blog
+              </Link>
+              <Link href="/contact" className="text-sm font-medium hover:text-primary transition-colors">
+                Contact
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative py-24 px-4">
+        <div className="container mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-4xl mx-auto"
+          >
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+              Mirage LSD Blog
+            </h1>
+            <p className="text-xl text-muted-foreground mb-8">
+              Insights, tutorials, and research from the world of real-time AI video generation.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Blog Posts */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid gap-8">
+            {blogPosts.map((post, index) => (
+              <motion.div
+                key={post.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="flex items-center gap-2">
+                            <post.icon className="h-5 w-5 text-primary" />
+                            <span className="text-sm font-medium text-primary">{post.category}</span>
+                          </div>
+                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              {new Date(post.date).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                              })}
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              {post.readTime}
+                            </div>
+                          </div>
+                        </div>
+                        <CardTitle className="text-2xl mb-3 leading-tight">
+                          {post.title}
+                        </CardTitle>
+                        <CardDescription className="text-base leading-relaxed">
+                          {post.excerpt}
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <Button asChild>
+                      <Link href={`/blog/${post.id}`} className="inline-flex items-center">
+                        Read More
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter CTA */}
+      <section className="py-20 px-4 bg-secondary/10">
+        <div className="container mx-auto max-w-4xl text-center">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl font-bold mb-6">Stay Updated</h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Get the latest insights and updates from the Mirage LSD team delivered directly to your inbox.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="flex-1 px-4 py-2 border rounded-md bg-background"
+              />
+              <Button>Subscribe</Button>
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">
+              No spam, unsubscribe at any time.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-secondary/20 py-12 px-4">
+        <div className="container mx-auto text-center">
+          <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Home
+          </Link>
+          <p className="mt-4 text-sm text-muted-foreground">
+            &copy; 2025 Decart AI. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  )
+}
