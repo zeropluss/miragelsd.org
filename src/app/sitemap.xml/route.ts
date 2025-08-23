@@ -9,6 +9,11 @@ const staticPages = [
   '/privacy',
   '/terms',
   '/blog',
+  '/blog/understanding-live-stream-diffusion',
+  '/blog/cuda-optimization-techniques',
+  '/blog/ai-video-generation-applications',
+  '/blog/performance-benchmarks-analysis',
+  '/blog/hardware-requirements-guide',
   '/blog/real-time-ai-video-breakthrough',
   '/blog/diffusion-forcing-explained',
   '/blog/getting-started-guide'

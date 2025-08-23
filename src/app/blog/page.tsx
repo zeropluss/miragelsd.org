@@ -4,9 +4,54 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { ArrowLeft, Calendar, Clock, ArrowRight, Zap, Brain, Code } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, ArrowRight, Zap, Brain, Code, BookOpen, Video, BarChart3, Monitor } from 'lucide-react'
 
 const blogPosts = [
+  {
+    id: 'hardware-requirements-guide',
+    title: 'Complete Hardware Requirements Guide for Optimal Mirage LSD Performance',
+    excerpt: 'Comprehensive guide to selecting the right hardware components for optimal Mirage LSD performance across different use cases and budgets.',
+    date: '2025-08-23',
+    readTime: '13 min read',
+    category: 'Hardware Guide',
+    icon: Monitor,
+  },
+  {
+    id: 'understanding-live-stream-diffusion',
+    title: 'Understanding Live Stream Diffusion: The Next Evolution in AI Video Generation',
+    excerpt: 'Explore the revolutionary Live Stream Diffusion technology that enables continuous, high-quality video generation with minimal latency.',
+    date: '2025-08-23',
+    readTime: '10 min read',
+    category: 'Research',
+    icon: BookOpen,
+  },
+  {
+    id: 'cuda-optimization-techniques',
+    title: 'CUDA Optimization Techniques for Real-Time AI Video Processing',
+    excerpt: 'Deep dive into advanced CUDA optimization strategies that make sub-40ms latency possible in real-time AI video generation.',
+    date: '2025-08-23',
+    readTime: '12 min read',
+    category: 'Technical',
+    icon: Code,
+  },
+  {
+    id: 'ai-video-generation-applications',
+    title: 'Revolutionary Applications of Real-Time AI Video Generation Across Industries',
+    excerpt: 'Discover how different industries are leveraging real-time AI video generation to transform workflows and create new possibilities.',
+    date: '2025-08-23',
+    readTime: '14 min read',
+    category: 'Applications',
+    icon: Video,
+  },
+  {
+    id: 'performance-benchmarks-analysis',
+    title: 'Comprehensive Performance Benchmarks: Mirage LSD vs Traditional Video Processing',
+    excerpt: 'Detailed performance analysis demonstrating Mirage LSD\'s 10x performance improvement and consistent sub-40ms latency.',
+    date: '2025-08-23',
+    readTime: '11 min read',
+    category: 'Analysis',
+    icon: BarChart3,
+  },
   {
     id: 'real-time-ai-video-breakthrough',
     title: 'The Real-Time AI Video Generation Breakthrough: How Mirage LSD Achieves Sub-40ms Latency',
