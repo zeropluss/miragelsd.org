@@ -4,9 +4,54 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { ArrowLeft, Calendar, Clock, ArrowRight, Zap, Brain, Code, BookOpen, Video, BarChart3, Monitor } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, ArrowRight, Zap, Brain, Code, BookOpen, Video, BarChart3, Monitor, Building, Palette, Shield, Rocket } from 'lucide-react'
 
 const blogPosts = [
+  {
+    id: 'future-ai-video-trends',
+    title: 'The Future of AI Video Generation: Trends and Predictions for 2025-2030',
+    excerpt: 'Comprehensive analysis of upcoming trends, technological breakthroughs, and market predictions shaping the future of AI video generation.',
+    date: '2025-08-25',
+    readTime: '15 min read',
+    category: 'Future Trends',
+    icon: Rocket,
+  },
+  {
+    id: 'comparative-analysis-competitors',
+    title: 'Comprehensive Competitive Analysis: Mirage LSD vs Leading AI Video Generation Platforms',
+    excerpt: 'In-depth analysis comparing Mirage LSD against major competitors across performance, features, pricing, and value propositions.',
+    date: '2025-08-25',
+    readTime: '20 min read',
+    category: 'Analysis',
+    icon: BarChart3,
+  },
+  {
+    id: 'security-privacy-ai-video',
+    title: 'Security and Privacy in AI Video Generation: A Comprehensive Guide',
+    excerpt: 'Essential security considerations, privacy compliance, and best practices for deploying AI video generation in production environments.',
+    date: '2025-08-25',
+    readTime: '18 min read',
+    category: 'Security',
+    icon: Shield,
+  },
+  {
+    id: 'creative-industries-transformation',
+    title: 'How Creative Industries Are Revolutionizing Content with Real-Time AI Video Generation',
+    excerpt: 'Explore how film, gaming, streaming, and advertising industries are adopting AI video generation to transform their creative workflows.',
+    date: '2025-08-25',
+    readTime: '14 min read',
+    category: 'Creative Industries',
+    icon: Palette,
+  },
+  {
+    id: 'enterprise-deployment-strategies',
+    title: 'Enterprise Deployment Strategies for Mirage LSD at Scale',
+    excerpt: 'Complete guide to deploying Mirage LSD in enterprise environments with security, scalability, and reliability considerations.',
+    date: '2025-08-25',
+    readTime: '16 min read',
+    category: 'Enterprise',
+    icon: Building,
+  },
   {
     id: 'hardware-requirements-guide',
     title: 'Complete Hardware Requirements Guide for Optimal Mirage LSD Performance',
