@@ -524,6 +524,9 @@ export default function HomePage() {
         >
           CrystalUpscaler
         </a>
+        <p>
+          <a href="https://flux2dev.org/" target="_blank" rel="noopener noreferrer">Flux 2 Dev</a>
+        </p>
         </footer>
       </div>
     </>

@@ -296,6 +296,9 @@ export default function BlogPost() {
             &copy; 2025 Decart AI. All rights reserved.
           </p>
         </div>
+      <p>
+        <a href="https://flux2dev.org/" target="_blank" rel="noopener noreferrer">Flux 2 Dev</a>
+      </p>
       </footer>
     </div>
   )
