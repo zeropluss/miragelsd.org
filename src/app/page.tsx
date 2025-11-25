@@ -516,15 +516,7 @@ export default function HomePage() {
               <p>&copy; 2025 Decart AI. All rights reserved. | Built by the Mirage LSD Community</p>
             </div>
           </div>
-        <a
-          href="https://crystalupscaler.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm text-muted-foreground hover:text-primary block mt-4"
-        >
-          CrystalUpscaler
-        </a>
-        <p>
+<p>
           <a href="https://flux2dev.org/" target="_blank" rel="noopener noreferrer">Flux 2 Dev</a>
         </p>
         </footer>
